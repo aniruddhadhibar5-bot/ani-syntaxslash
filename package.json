@@ -1,0 +1,46 @@
+{
+    "name":  "ani-syntaxslash",
+    "displayName":  "AniSyntaxslash",
+    "description":  "Self-contained AI coding specialists, Thompson Sampling RL router, workspace TF-IDF retriever, and AST security auditor inside VS Code.",
+    "version":  "1.2.0",
+    "publisher":  "AniruddhaDhibar",
+    "engines":  {
+                    "vscode":  "^1.85.0"
+                },
+    "categories":  [
+                       "Programming Languages",
+                       "Machine Learning",
+                       "Other"
+                   ],
+    "activationEvents":  [
+                             "onStartupFinished"
+                         ],
+    "main":  "./extension.js",
+    "contributes":  {
+                        "viewsContainers":  {
+                                                "activitybar":  [
+                                                                    {
+                                                                        "id":  "hyperion-hub-sidebar",
+                                                                        "title":  "AniSyntaxslash",
+                                                                        "icon":  "media/icon.svg"
+                                                                    }
+                                                                ]
+                                            },
+                        "views":  {
+                                      "hyperion-hub-sidebar":  [
+                                                                   {
+                                                                       "type":  "webview",
+                                                                       "id":  "hyperionHub.chatView",
+                                                                       "name":  "AI Employee Prompt Hub"
+                                                                   }
+                                                               ]
+                                  },
+                        "commands":  [
+                                         {
+                                             "command":  "hyperionHub.focus",
+                                             "title":  "Hyperion Hub: Open AI Employee Prompt Hub"
+                                         }
+                                     ]
+                    },
+    "icon":  "media/logo.png"
+}

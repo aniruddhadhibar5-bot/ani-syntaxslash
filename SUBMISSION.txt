@@ -1,0 +1,17 @@
+Project Title: AniSyntaxslash — Self-Contained AI Coding Assistant & RL Specialist Router for VS Code
+Author: Aniruddha Dhibar
+VS Code Marketplace ID: AniruddhaDhibar.ani-syntaxslash
+Version: 1.2.0
+Direct Marketplace URL: https://marketplace.visualstudio.com/items?itemName=AniruddhaDhibar.ani-syntaxslash
+
+How to Install & Test (< 15 Seconds):
+1. Open Visual Studio Code and press Ctrl+Shift+X (Extensions).
+2. Search for "AniSyntaxslash" (or "AniruddhaDhibar.ani-syntaxslash") and click Install.
+3. Click the AniSyntaxslash icon in the left Activity Bar to open the AI Employee Prompt Hub.
+4. Enter any prompt (e.g., "Write a Bellman value iteration solver") and click Generate (< 0.25s response, zero GPU or external API keys required) or Build Project to scaffold app.py, test_app.py, README.md, and security_audit.json.
+
+Architecture Highlights:
+- Self-Contained Pure-Python Engine: Bundled directly inside the extension for instant (< 0.25s), offline-capable execution across Windows, macOS, and Linux without GPU or server dependencies.
+- Thompson Sampling RL Router: Uses Beta-Bernoulli posterior updates driven by user Accept (+1) and Reject (-1) feedback to adaptively route prompts across 6 domain specialists (ML Architect, RL Engineer, Cyber Sentinel, Chip Architect, Data Operator, and Core Builder).
+- Workspace TF-IDF Code Retriever: Parses local Python AST symbols to ground responses in the active workspace.
+- AST Static Security Auditor: Automatically scans generated code for unsafe execution calls (eval, exec, os.system, subprocess.Popen, pickle.loads) and hardcoded secrets prior to editor insertion.
