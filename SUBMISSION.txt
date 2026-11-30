@@ -3,6 +3,7 @@ Author: Aniruddha Dhibar
 VS Code Marketplace ID: AniruddhaDhibar.ani-syntaxslash
 Version: 1.2.0
 Direct Marketplace URL: https://marketplace.visualstudio.com/items?itemName=AniruddhaDhibar.ani-syntaxslash
+GitHub Repository URL: https://github.com/aniruddhadhibar5-bot/ani-syntaxslash
 
 How to Install & Test (< 15 Seconds):
 1. Open Visual Studio Code and press Ctrl+Shift+X (Extensions).
