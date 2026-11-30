@@ -42,5 +42,9 @@
                                          }
                                      ]
                     },
-    "icon":  "media/logo.png"
+    "icon":  "media/logo.png",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/aniruddhadhibar5-bot/ani-syntaxslash.git"
+                   }
 }
