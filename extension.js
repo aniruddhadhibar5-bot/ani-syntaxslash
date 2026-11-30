@@ -1,4 +1,4 @@
-﻿const vscode = require("vscode");
+const vscode = require("vscode");
 const cp = require("child_process");
 const path = require("path");
 const fs = require("fs");
@@ -502,6 +502,7 @@ class HyperionHubProvider {
 }
 
 function activate(context) {
+  registerSubmissionCommand(context);
   const provider = new HyperionHubProvider(context);
   context.subscriptions.push(
     vscode.window.registerWebviewViewProvider("hyperionHub.chatView", provider)
@@ -516,3 +517,26 @@ function activate(context) {
 function deactivate() {}
 
 module.exports = { activate, deactivate };
+
+
+// === ANI_SYNTAXSLASH_SUBMISSION_START ===
+const SUBMISSION_TEXT = "Project Title: AniSyntaxslash — Self-Contained AI Coding Assistant \u0026 RL Specialist Router for VS Code\nAuthor: Aniruddha Dhibar\nVS Code Marketplace ID: AniruddhaDhibar.ani-syntaxslash\nVersion: 1.2.0\nDirect Marketplace URL: https://marketplace.visualstudio.com/items?itemName=AniruddhaDhibar.ani-syntaxslash\nGitHub Repository URL: https://github.com/aniruddhadhibar5-bot/ani-syntaxslash\n\nHow to Install \u0026 Test (\u003c 15 Seconds):\n1. Open Visual Studio Code and press Ctrl+Shift+X (Extensions).\n2. Search for \"AniSyntaxslash\" (or \"AniruddhaDhibar.ani-syntaxslash\") and click Install.\n3. Click the AniSyntaxslash icon in the left Activity Bar to open the AI Employee Prompt Hub.\n4. Enter any prompt (e.g., \"Write a Bellman value iteration solver\") and click Generate (\u003c 0.25s response, zero GPU or external API keys required) or Build Project to scaffold app.py, test_app.py, README.md, and security_audit.json.\n\nArchitecture Highlights:\n- Self-Contained Pure-Python Engine: Bundled directly inside the extension for instant (\u003c 0.25s), offline-capable execution across Windows, macOS, and Linux without GPU or server dependencies.\n- Thompson Sampling RL Router: Uses Beta-Bernoulli posterior updates driven by user Accept (+1) and Reject (-1) feedback to adaptively route prompts across 6 domain specialists (ML Architect, RL Engineer, Cyber Sentinel, Chip Architect, Data Operator, and Core Builder).\n- Workspace TF-IDF Code Retriever: Parses local Python AST symbols to ground responses in the active workspace.\n- AST Static Security Auditor: Automatically scans generated code for unsafe execution calls (eval, exec, os.system, subprocess.Popen, pickle.loads) and hardcoded secrets prior to editor insertion.";
+
+function registerSubmissionCommand(context) {
+  if (!context || !vscode.commands || typeof vscode.commands.registerCommand !== "function") {
+    return;
+  }
+  const disposable = vscode.commands.registerCommand("aniSyntaxslash.showSubmission", async () => {
+    if (vscode.env && vscode.env.clipboard && typeof vscode.env.clipboard.writeText === "function") {
+      await vscode.env.clipboard.writeText(SUBMISSION_TEXT);
+    }
+    const doc = await vscode.workspace.openTextDocument({
+      content: SUBMISSION_TEXT,
+      language: "plaintext"
+    });
+    await vscode.window.showTextDocument(doc, { preview: false });
+    vscode.window.showInformationMessage("AniSyntaxslash submission summary opened and copied to clipboard.");
+  });
+  context.subscriptions.push(disposable);
+}
+// === ANI_SYNTAXSLASH_SUBMISSION_END ===
